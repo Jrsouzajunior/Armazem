@@ -19,10 +19,20 @@ class Endereco extends Model
         'cd_cep',
     ];
 
+    // Salva o CEP somente com números
     public function setCdCepAttribute($value)
     {
         $this->attributes['cd_cep'] = preg_replace('/\D/', '', $value);
     }
 
-    
+    // Relacionamentos
+    public function filiais(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Filial::class, 'cd_endereco');
+    }
+
+    public function fornecedores(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Fornecedor::class, 'cd_endereco');
+    }
 }
