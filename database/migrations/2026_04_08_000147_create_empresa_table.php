@@ -11,8 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('registro_auditorias', function (Blueprint $table) {
-            $table->id();
+        Schema::create('empresa', function (Blueprint $table) {
+            $table->id('cd_empresa');
+            $table->string('nm_empresa', 100);
+            $table->char('cd_cnpj', 14)->unique();
+            $table->string('nm_email', 150);
+            $table->string('im_logo', 255)->nullable();
+            $table->boolean('ic_ativo')->default(true);
             $table->timestamps();
         });
     }
@@ -22,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('registro_auditorias');
+        Schema::dropIfExists('empresa');
     }
 };

@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('filial_usuarios', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+        Schema::create('unidade_medida', function (Blueprint $table) {
+            $table->id('cd_unidade_medida');
+            $table->foreignId('cd_empresa')->constrained('empresa', 'cd_empresa');
+            $table->string('sg_medida', 10);
+            $table->string('ds_descricao', 50);
         });
     }
 
@@ -22,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('filial_usuarios');
+        Schema::dropIfExists('unidade_medida');
     }
 };
