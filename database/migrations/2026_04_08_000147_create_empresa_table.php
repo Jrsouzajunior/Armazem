@@ -18,7 +18,8 @@ return new class extends Migration
             $table->string('nm_email', 150);
             $table->string('im_logo', 255)->nullable();
             $table->boolean('ic_ativo')->default(true);
-            $table->timestamps();
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('updated_at')->useCurrentOnUpdate()->useCurrent();
         });
     }
 

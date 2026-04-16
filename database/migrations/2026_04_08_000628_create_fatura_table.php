@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('fatura', function (Blueprint $table) {
             $table->id('cd_fatura');
             $table->foreignId('cd_assinatura')->constrained('assinatura', 'cd_assinatura');
-            $table->string('cd_gateway', 100);
+            $table->string('cd_gateway', 100)->nullable();
             $table->decimal('vl_valor', 10, 2);
             $table->enum('nm_status', ['paga', 'pendente', 'falha']);
             $table->date('dt_vencimento');

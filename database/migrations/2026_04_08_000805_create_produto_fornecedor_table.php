@@ -12,11 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('produto_fornecedor', function (Blueprint $table) {
-            $table->primary(['cd_produto', 'cd_fornecedor']);
-            $table->foreignId('cd_produto')->constrained('produtos', 'cd_produto');
+            $table->foreignId('cd_produto')->constrained('produto', 'cd_produto');
             $table->foreignId('cd_fornecedor')->constrained('fornecedor', 'cd_fornecedor');
             $table->string('cd_codigo_ref', 50);
             $table->decimal('vl_preco_custo', 10, 2);
+            $table->primary(['cd_produto', 'cd_fornecedor']);
         });
     }
 

@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id('cd_estoque');
             $table->foreignId('cd_produto')->constrained('produto', 'cd_produto');
             $table->foreignId('cd_filial')->constrained('filial', 'cd_filial');
-            $table->decimal('qt_estoque', 10, 3);
-            $table->timestamp('updated_at')->useCurrent();
+            $table->decimal('qt_estoque', 10, 3)->default(0);
+            $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });
     }
 

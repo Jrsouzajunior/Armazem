@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('cd_empresa')->constrained('empresa', 'cd_empresa');
             $table->enum('nm_status', ['ativa', 'cancelada', 'vencida']);
             $table->timestamp('dt_termino_teste')->useCurrent();
-            $table->date('dt_renovacao');
+            $table->date('dt_renovacao')->nullable();
         });
     }
 

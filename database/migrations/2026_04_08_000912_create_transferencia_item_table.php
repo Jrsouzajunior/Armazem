@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('transferencia_item', function (Blueprint $table) {
-            $table->primary(['cd_transferencia', 'cd_produto']);
             $table->foreignId('cd_transferencia')->constrained('transferencia', 'cd_transferencia');
             $table->foreignId('cd_produto')->constrained('produto', 'cd_produto');
             $table->decimal('qt_transferencia_item', 10, 3);
+            $table->primary(['cd_transferencia', 'cd_produto']);
         });
     }
 

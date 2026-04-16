@@ -15,9 +15,10 @@ return new class extends Migration
             $table->id('cd_transferencia');
             $table->foreignId('cd_filial_origem')->constrained('filial', 'cd_filial');
             $table->foreignId('cd_filial_destino')->constrained('filial', 'cd_filial');
-            $table->foreignId('cd_usuario')->constrained('usuarios', 'cd_usuario');
+            $table->foreignId('cd_usuario')->constrained('usuario', 'cd_usuario');
             $table->enum('nm_status', ['pendente', 'confirmada', 'cancelada'])->default('pendente');
-            $table->timestamps()->useCurrent();
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });
     }
 

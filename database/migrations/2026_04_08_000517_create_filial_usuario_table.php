@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('filial_usuario', function (Blueprint $table) {
-            $table->primary(['cd_filial', 'cd_usuario']);
             $table->foreignId('cd_filial')->constrained('filial', 'cd_filial');
-            $table->foreignId('cd_usuario')->constrained('usuarios', 'cd_usuario');
+            $table->foreignId('cd_usuario')->constrained('usuario', 'cd_usuario');
+            $table->primary(['cd_filial', 'cd_usuario']);
         });
     }
 

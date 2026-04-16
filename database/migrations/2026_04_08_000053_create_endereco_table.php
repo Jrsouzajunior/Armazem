@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('endereco', function (Blueprint $table) {
             $table->id('cd_endereco');
             $table->string('nm_logradouro', 150);
-            $table->string('cd_numero', 10);
+            $table->string('cd_numero', 10)->nullable();
             $table->string('nm_bairro', 80);
             $table->string('nm_cidade', 80);
             $table->char('sg_estado', 2);

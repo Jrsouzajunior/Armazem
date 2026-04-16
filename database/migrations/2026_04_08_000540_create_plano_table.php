@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('plano', function (Blueprint $table) {
             $table->id('cd_plano');
-            $table->enum('nm_plano', ['essencial', 'profissional', 'coorporativo']);
-            $table->decimal('vl_preco_mensal', 10, 2);
-            $table->integer('qt_max_filiais');
-            $table->integer('qt_max_produtos');
-            $table->integer('qt_max_usuarios');
+            $table->enum('nm_plano', ['essencial', 'profissional', 'corporativo']);
+            $table->decimal('vl_preco_mensal', 10, 2)->nullable();
+            $table->integer('qt_max_filiais')->nullable();
+            $table->integer('qt_max_produtos')->nullable();
+            $table->integer('qt_max_usuarios')->nullable();
             $table->boolean('ic_ativo')->default(true);
         });
     }

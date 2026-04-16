@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('inventario', function (Blueprint $table) {
             $table->id('cd_inventario');
             $table->foreignId('cd_filial')->constrained('filial', 'cd_filial');
-            $table->foreignId('cd_usuario')->constrained('usuarios', 'cd_usuario');
+            $table->foreignId('cd_usuario')->constrained('usuario', 'cd_usuario');
             $table->enum('nm_status', ['aberto', 'fechado'])->default('aberto');
             $table->timestamp('dt_iniciado_em')->useCurrent();
             $table->timestamp('dt_fechado_em')->nullable();
